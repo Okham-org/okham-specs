@@ -1,0 +1,30 @@
+{
+  "policy": "0.1.0",
+  "id": "okham.memory.policy.save.writable",
+  "name": "Typed save memoryWriteAllowed",
+  "version": "0.1.0",
+  "status": "active",
+  "scope": "service",
+  "condition": {
+    "language": "cel",
+    "expression": "context.memoryWriteAllowed",
+    "inputs": [
+      "context.memoryWriteAllowed"
+    ]
+  },
+  "decision": {
+    "allow": {
+      "message": "Original host save boundary admitted."
+    },
+    "deny": {
+      "message": "Original host save boundary denied."
+    }
+  },
+  "metadata": {
+    "normative": {
+      "typeRef": "okham.standards.type.normative.profile",
+      "standard": "BCP14",
+      "requirements": []
+    }
+  }
+}

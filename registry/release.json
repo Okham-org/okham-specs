@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0-rc.1",
+  "status": "release-candidate",
+  "published_at": "2026-12-02",
+  "basis_commit": "108c0db956829ac701984d835b7b957f5d5864bc",
+  "prepared_on": "2026-11-22",
+  "foundations": [
+    "obc",
+    "opc",
+    "ofr",
+    "otc"
+  ],
+  "specialised": [
+    "olr",
+    "ovr",
+    "oucc",
+    "osr"
+  ],
+  "historical_registry": "../archive/registry-at-108c0db/contracts.json"
+}

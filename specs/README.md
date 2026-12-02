@@ -1,7 +1,5 @@
-# specs/ (Normative)
+# Current specifications
 
-This directory contains the **canonical specification documents** for OKHAM contracts.
+Use the [current reference](../README.md#current-reference): edition 0.2.0 of OTC, OBC, OPC, OFR, OLR, OVR, OUCC and OSR. Each document links its schema and current example.
 
-These documents are **normative** (requirements, MUST/SHOULD language, versioning rules).
-
-If you’re looking for machine-readable validation, see `schemas/`.
+Older directories are preserved history, not the default current reference. See [the archive](../archive/README.md).

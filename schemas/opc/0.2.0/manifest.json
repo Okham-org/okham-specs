@@ -1,0 +1,10 @@
+{
+  "contract": "opc",
+  "version": "0.2.0",
+  "status": "draft",
+  "schema": "./schema.json",
+  "spec": "../../../specs/opc/0.2.0/spec.md",
+  "examples": [
+    "../../../examples/opc/0.2.0/current.json"
+  ]
+}

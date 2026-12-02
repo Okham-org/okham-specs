@@ -1,0 +1,65 @@
+{
+  "checked_on": "2026-11-22",
+  "candidate": "0.2.0-rc.1",
+  "published": false,
+  "candidate_tests": {
+    "command": ".venv/bin/python -B -m unittest discover -s tests -v",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "existing_ovr_store_test": {
+    "project": "PruebaAgenteExterno/okham",
+    "path": "tests/test_validation_reports.py",
+    "sha256": "022722559ef0c1770480d29570d341c098f1d188dde781bfd5f374003c824fc4",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "scope": "Synthetic temporary project; actual current Memory report store, no production records modified"
+  },
+  "source_checks": [
+    {
+      "contract": "otc",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "obc",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "opc",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "ofr",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "olr",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "ovr",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "oucc",
+      "source_unchanged_since_capture": true
+    },
+    {
+      "contract": "osr",
+      "source_unchanged_since_capture": true
+    }
+  ],
+  "historical_files_preserved": 192,
+  "environment_issue_resolved": "Initial invalid-date rejection failed because the ambient jsonschema lacked its optional RFC3339 checker. Installed explicit development dependencies in this candidate venv and reran unchanged assertions successfully.",
+  "limits": [
+    "No deployment or pushed branch.",
+    "No migration of installed schema pins, agent context or Memory records.",
+    "Selected example structural coverage and focused OVR semantics, not full conformance of every runtime or UI renderer.",
+    "Current runtime catalogue, Memory admission and agent-context schemas remain separate profiles; details are in MIGRATION.md."
+  ]
+}

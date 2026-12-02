@@ -1,0 +1,38 @@
+{
+  "component": "0.1.0",
+  "id": "okham_ui_header",
+  "name": "Header",
+  "version": "1.0.0",
+  "status": "draft",
+  "category": "layout",
+  "description": "Recovered compiled templ header component.",
+  "props": [
+    {
+      "name": "title",
+      "description": "Runtime data property title",
+      "type": "string"
+    },
+    {
+      "name": "subtitle",
+      "description": "Runtime data property subtitle",
+      "type": "string"
+    }
+  ],
+  "profiles": [
+    {
+      "engine": "templ",
+      "artifact": {
+        "kind": "file",
+        "path": "header.templ",
+        "sha256": "5acb5258f72c1e96d4cff5d4dc08f2eed2ff593bcb50db94abd2f25b98084688"
+      }
+    }
+  ],
+  "metadata": {
+    "normative": {
+      "typeRef": "okham.standards.type.normative.profile",
+      "standard": "BCP14",
+      "requirements": []
+    }
+  }
+}

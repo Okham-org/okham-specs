@@ -1,0 +1,125 @@
+{
+  "captured_on": "2026-11-22",
+  "basis": "Current validators and examples; not historical GitHub authority",
+  "definitions": [
+    {
+      "contract": "otc",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/runtime/catalog.json",
+      "json_pointer": "/entries/4/payload",
+      "source_file_sha256": "f6041c323ab7b6111eeca869aff1bbc03ba428884f024ea3688817af584f8e56",
+      "definition_sha256": "0130b3ef38faa5622c7b129e754a8e8251559526244f3ee62931901b05d58b08",
+      "candidate_schema_sha256": "b2daf9e4a79d6a38255b823dc492097dc307c35a0e4f7889b4fb6747715fe7ae",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "resources/runtime/memory-save/request.otc.json"
+    },
+    {
+      "contract": "obc",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/runtime/catalog.json",
+      "json_pointer": "/entries/0/payload",
+      "source_file_sha256": "f6041c323ab7b6111eeca869aff1bbc03ba428884f024ea3688817af584f8e56",
+      "definition_sha256": "b98eea29f03fc9514e2cae5daa1a13f63f5e20d20433fc04791b567f9ef07e1f",
+      "candidate_schema_sha256": "c14393a22d64335b156813a64f7064097294f7b6a29973a590c378146761293a",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "resources/runtime/memory-save/flow.obc.json"
+    },
+    {
+      "contract": "opc",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/runtime/catalog.json",
+      "json_pointer": "/entries/2/payload",
+      "source_file_sha256": "f6041c323ab7b6111eeca869aff1bbc03ba428884f024ea3688817af584f8e56",
+      "definition_sha256": "95afb463fd17681a24ca5b45fba51bbed8842a89584f8061566351aa56da94c8",
+      "candidate_schema_sha256": "aa8fe179a7bd0e85484233e96bc2ef2875f463f8547a7fe5b0baee8b94ddec1f",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "resources/runtime/memory-save/writable.opc.json"
+    },
+    {
+      "contract": "ofr",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/runtime/catalog.json",
+      "json_pointer": "/entries/1/payload",
+      "source_file_sha256": "f6041c323ab7b6111eeca869aff1bbc03ba428884f024ea3688817af584f8e56",
+      "definition_sha256": "c3b21c628ead6d0c289358945bb5140931a660e8379242c907061fa8409f70d8",
+      "candidate_schema_sha256": "73b263d09d9ef2597f67baa60d9a060643038d14e0d37d9f08a4a52c016f0d25",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status",
+        "Require the ofr envelope: current runtime/contract/contract.go directly reads it and Memory functions.py requires a nonempty operation selection; the old structural schema admitted {}. This candidate closes that schema gap without editing consumers."
+      ],
+      "example_source": "resources/runtime/memory-save/operations.ofr.json"
+    },
+    {
+      "contract": "olr",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/runtime/contracts/olr.schema.json",
+      "json_pointer": "",
+      "source_file_sha256": "d1465af0aa5eb728cc3c7462302ece56df4d2dbaab403e8313dec132cbf82d8a",
+      "definition_sha256": "d9be4653cf65affa28201d6a74e7532be3553bfdef6ddf875e50056912784e71",
+      "candidate_schema_sha256": "07480e5cc9217c5cd464da010909f9e66f420cbb0ca09b630b9eeb3f00a873e5",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "resources/memory/rulesets/field-validation.olr.json"
+    },
+    {
+      "contract": "ovr",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/memory/contracts/ovr-0.1.0.schema.json",
+      "json_pointer": "",
+      "source_file_sha256": "dd4048ab3d2f523904d08e214a308fa9f22c3adbe4cea9ca4a654ca26e14868c",
+      "definition_sha256": "7cc56becca2284def822d82f62d8e6f041d952a1332e590d0082b481c235d1bf",
+      "candidate_schema_sha256": "4731d0b230906f0d4f48693df4249cbbed9bd23e8f7c21ef44391acb6d133bf1",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "current test_validation_reports.py fixture (synthetic)"
+    },
+    {
+      "contract": "oucc",
+      "source_project": "OKHAM Memory",
+      "source_path": "resources/memory/contracts/oucc-0.1.0.schema.json",
+      "json_pointer": "",
+      "source_file_sha256": "4513e403ee98fcc6cce808cde44bb00a0410f9d76ed325ca86b40b87e8d79120",
+      "definition_sha256": "737c359f1edcaf2bc05529176b895806dc63ab493acc4a9794c031f2a44863b7",
+      "candidate_schema_sha256": "9b2d5d52bf58c8b65b862b4bf701284788cd79a328edfe2f95b1de33afba139b",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "resources/ui-kit/catalog.json#/0"
+    },
+    {
+      "contract": "osr",
+      "source_project": "PruebaAgenteExterno/okham",
+      "source_path": "resources/applications/schemas/osr.json",
+      "json_pointer": "",
+      "source_file_sha256": "65ca7be13808b27a04a5cc119613bf6eaa3087fb8f6b5c2be9159533f64e477c",
+      "definition_sha256": "7910c545b350b759acd8d5297bb9247fb832c5ee66d8668d2839eb79c8199f8c",
+      "candidate_schema_sha256": "0b4a502fb88171622b06a14e4293bafc5981522d4cfc203d1ff8550b90f10fcc",
+      "changes": [
+        "$id: new immutable schema-edition URL",
+        "description: candidate scope and status"
+      ],
+      "example_source": "resources/applications/okham-docs.json#/osr"
+    }
+  ],
+  "limits": [
+    "The generic runtime catalogue and Memory admission/context copies differ; this edition does not modify or unify installed consumers.",
+    "Examples keep their original artifact/wire markers. 0.2.0 is the schema/specification edition, not a silent rewrite of existing artifacts.",
+    "No new format with versioned ruleset objects is introduced in OVR.",
+    "Full OLR language coverage, UI rendering and client interoperability are not claimed."
+  ]
+}

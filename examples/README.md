@@ -1,9 +1,5 @@
-# examples/ (Informative)
+# Current examples
 
-Examples for OKHAM contracts.
+Each active family's 0.2.0/current.json comes from a current runtime/catalogue artifact or the synthetic report-store fixture. [Source selection](../release/source-selection.json) records origins. Artifact and wire versions remain unchanged; the directory identifies the schema edition validating them.
 
-These materials are **informative**: they help explain usage patterns but are not the source of truth.
-
-For normative requirements and validation:
-- Specs: `specs/`
-- Schemas: `schemas/`
+Examples are not execution instructions. Implementations, component artifacts and referenced external resources are not bundled. Historical examples remain intact, including the known OVR example/schema mismatch.

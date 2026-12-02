@@ -1,0 +1,22 @@
+{
+  "ovr": "0.1.0",
+  "run": {
+    "runId": "fixture-run",
+    "timestamp": "2026-11-11T18:00:00Z",
+    "tool": "fixture",
+    "rulesets": [
+      "fixture-suite"
+    ],
+    "target": "fixture"
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "issues": [],
+  "metadata": {
+    "tests": 3,
+    "skipped": 1
+  }
+}

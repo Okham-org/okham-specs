@@ -1,10 +1,5 @@
-# registry/ (Discovery)
+# Active discovery
 
-Discovery and index files for OKHAM contracts.
+`contracts.json` lists only the eight candidate families. `latest.json` resolves their schema editions; stable remains null. `release.json` identifies the release candidate, its grouping and the historical index.
 
-This directory is used by tooling (and sometimes by sites/services) to:
-- list available contracts
-- resolve latest/stable pointers
-- drive automated validation and compatibility checks
-
-Depending on your workflow, treat these files as **semi-normative** (they define what is published), but not as a replacement for the contract specs themselves.
+A release candidate can be evaluated before a consumer adopts it. Existing contracts/latest shapes remain simple; release status and grouping are separate. Earlier entries are in [the archive](../archive/README.md). Normative structure belongs in specs and schemas.

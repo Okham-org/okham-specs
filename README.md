@@ -1,134 +1,38 @@
-# OKHAM Specifications
+# OKHAM specifications
 
-This repository is the **authoritative source of truth** for the OKHAM open standards.
+Open contracts for the information, behavior, policies and operations that people, agents and applications share.
 
-It contains the **normative specifications**, **canonical JSON Schemas**, and **reference examples**
-that define how OKHAM contracts are structured and validated.
+**Release candidate 0.2.0-rc.1** · 2 December 2026. Start with the [contract map](https://okham.org/doc/) or the [mapa de contratos en castellano](https://okham.org/es/doc/).
 
-Human-facing documentation is published at **https://okham.org**.
-This repository is focused on **precision, stability, and machine consumption**.
+## Current reference
 
----
+| Role | Contract | Specification | Schema |
+|---|---|---|---|
+| Foundation | OTC — types | [0.2.0](specs/otc/0.2.0/spec.md) | [JSON](schemas/otc/0.2.0/schema.json) |
+| Foundation | OBC — behavior | [0.2.0](specs/obc/0.2.0/spec.md) | [JSON](schemas/obc/0.2.0/schema.json) |
+| Foundation | OPC — policies | [0.2.0](specs/opc/0.2.0/spec.md) | [JSON](schemas/opc/0.2.0/schema.json) |
+| Foundation | OFR — operations | [0.2.0](specs/ofr/0.2.0/spec.md) | [JSON](schemas/ofr/0.2.0/schema.json) |
+| Independent validation | OLR — rules | [0.2.0](specs/olr/0.2.0/spec.md) | [JSON](schemas/olr/0.2.0/schema.json) |
+| Independent evidence | OVR — reports | [0.2.0](specs/ovr/0.2.0/spec.md) | [JSON](schemas/ovr/0.2.0/schema.json) |
+| UI reuse | OUCC — components | [0.2.0](specs/oucc/0.2.0/spec.md) | [JSON](schemas/oucc/0.2.0/schema.json) |
+| Implementation reuse | OSR — snippets | [0.2.0](specs/osr/0.2.0/spec.md) | [JSON](schemas/osr/0.2.0/schema.json) |
 
-## Repository scope
+OBC orders the work, OPC governs a decision, OFR identifies the callable operations and OTC defines the data they share. Projects can adopt these contracts with their existing code. The other four families support verification and reuse.
 
-This repository defines:
+## Current edition and history
 
-- Normative specifications (`/specs`)
-- Canonical JSON Schemas (`/schemas`)
-- Reference examples (`/examples`)
-- Contract registry metadata (`/registry`)
+The [active registry](registry/contracts.json) and [version index](registry/latest.json) contain only this candidate's eight families. Historical families and editions remain in the [archive](archive/README.md), with original versioned files, dates and Git tags preserved.
 
-This repository does **not** contain:
+Read the [release notes](release/0.2.0-rc.1.md), [source selection](release/source-selection.json) and [migration guide](release/MIGRATION.md). Existing clients have not been switched to this candidate. A draft is not a universal compatibility claim.
 
-- Implementations
-- Tooling
-- Runtimes
-- UI components
-- Deployment artifacts
+## One source, separate consumers
 
-Those live in separate repositories and products (e.g. okham.io).
+Maintain specifications in `specs/`, schemas and discovery manifests in `schemas/`, current examples in `examples/`, and active discovery in `registry/`. The versioned schema URL in each manifest identifies the edition. Existing clients can continue to request their pinned version.
 
----
+Markdown is read directly by GitHub and agents. There is no HTML generator or site build. OKHAM.org provides a bilingual HTML reader for the specifications.
 
-## Canonical URLs
+## Verification
 
-All schemas published in this repository are served under canonical URLs of the form:
+Use an isolated environment with `uv venv`, then `uv pip install -r requirements-dev.txt`. Run `.venv/bin/python -B -m unittest discover -s tests -v`. The date-time checker is an explicit dependency; without it JSON Schema format checks can silently be skipped. Checks cover current examples, schemas, active discovery, historical preservation and OVR compatibility boundaries. They do not execute UI components or certify every integration. Dependencies are not installed automatically.
 
-```
-https://okham.org/schemas/<contract>/<version>/schema.json
-```
-
-These URLs are considered **stable identifiers** for validation and tooling.
-
-GitHub is used for contribution and version control.
-The public OKHAM domain is the canonical distribution point.
-
----
-
-## Repository structure
-
-```
-schemas/<contract>/<version>/schema.json
-schemas/<contract>/<version>/manifest.json
-specs/<contract>/<version>/spec.md
-examples/<contract>/<version>/*
-registry/contracts.json
-registry/latest.json
-```
-
-### `schema.json` vs `manifest.json`
-
-Within `schemas/<contract>/<version>/` we publish two different JSON files:
-
-- `schema.json` (**normative**) — the canonical **JSON Schema** for the contract/version.
-  Use this for deterministic validation (tooling, CI, compatibility checks).
-- `manifest.json` (**descriptor / discovery**) — a small **manifest** that describes the published contract artifact and links to its canonical pieces:
-  - contract id + version + status
-  - relative pointers to `schema.json`, the spec (`spec.md`), and example files
-
-**When to use which**
-
-- If you want to validate data: use `schema.json`.
-- If you want to discover “what exists” (and where the canonical files are): use `manifest.json` (or the top-level `registry/`).
-
-**Normativity**
-
-- The semantics and structure are defined by `specs/` + `schemas/` (normative).
-- `manifest.json` is **not** a substitute for the spec/schema; it is a **descriptor** used by tooling and distribution.
-  Treat its metadata and pointers as **authoritative for what is published**, but not as the normative definition of the contract itself.
-
-### Directory intent
-
-- `schemas/` are machine-consumable and normative (validation)
-- `specs/` are human-readable and normative (requirements)
-- `examples/` are informative
-- `registry/` provides discovery metadata
-
----
-
-## OAP: OKHAM Application Package
-
-OAP defines the **application-level manifest** for an OKHAM app package.
-
-- Schema: `https://okham.org/schemas/oap/0.1.0/schema.json`
-- Spec (repo): `specs/oap/0.1.0/spec.md`
-- Expected file in a package: `manifest/app.json`
-
----
-
-## Versioning and status
-
-Each contract version declares a status:
-
-- `draft`: subject to change
-- `stable`: backward-compatible evolution only
-- `deprecated`: retained for compatibility, not recommended
-
-The latest and stable versions of each contract are declared in:
-
-- `registry/latest.json`
-
----
-
-## Contribution model
-
-This repository follows a **spec-first, contract-driven** model.
-
-Changes to specifications or schemas:
-
-- MUST be made via pull requests
-- SHOULD include updated examples
-- MUST preserve backward compatibility unless a new major version is introduced
-
-Breaking changes are only allowed in:
-
-- new major versions
-- contracts explicitly marked as `draft`
-
----
-
-## License
-
-Licensed under the Apache License 2.0.
-See `LICENSE` and `NOTICE`.
+Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).

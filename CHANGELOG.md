@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-rc.1 (2026-12-02)
+
+- Prepare eight current-source schema/specification editions with exact provenance.
+- Keep the active candidate separate from preserved historical registries and versioned files.
+- Retain working string ruleset references in OVR; require the OFR envelope expected by consumers.
+- Add migration guidance and focused checks. Existing consumers retain their pinned versions.
+
 ## v0.1.2 (2026-02-06)
 
 - Add **OAP** (OKHAM Application Package) manifest schema `schemas/oap/0.1.0/schema.json`.

@@ -1,0 +1,10 @@
+{
+  "contract": "osr",
+  "version": "0.2.0",
+  "status": "draft",
+  "schema": "./schema.json",
+  "spec": "../../../specs/osr/0.2.0/spec.md",
+  "examples": [
+    "../../../examples/osr/0.2.0/current.json"
+  ]
+}
