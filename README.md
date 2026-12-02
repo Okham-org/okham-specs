@@ -2,7 +2,7 @@
 
 Open contracts for the information, behavior, policies and operations that people, agents and applications share.
 
-**Release candidate 0.2.0-rc.1** · 2 December 2026. Start with the [contract map](https://okham.org/doc/) or the [mapa de contratos en castellano](https://okham.org/es/doc/).
+**Release candidate 0.2.0-rc.2** · 2 December 2026. Start with the [current schemas](schemas/), the [contract map](https://okham.org/doc/) or the [mapa de contratos en castellano](https://okham.org/es/doc/).
 
 ## Current reference
 
@@ -23,7 +23,7 @@ OBC orders the work, OPC governs a decision, OFR identifies the callable operati
 
 The [active registry](registry/contracts.json) and [version index](registry/latest.json) contain only this candidate's eight families. Historical families and editions remain in the [archive](archive/README.md), including the [complete 0.1.0 directory](archive/0.1.0/). The archive preserves the original files, dates and Git tags.
 
-Read the [release notes](release/0.2.0-rc.1.md), [source selection](release/source-selection.json) and [migration guide](release/MIGRATION.md). Existing clients have not been switched to this candidate. A draft is not a universal compatibility claim.
+Read the [release notes](release/0.2.0-rc.2.md), [source selection](release/source-selection.json) and [migration guide](release/MIGRATION.md). Existing clients have not been switched to this candidate. A draft is not a universal compatibility claim.
 
 ## One source, separate consumers
 

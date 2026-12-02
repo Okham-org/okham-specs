@@ -1,5 +1,11 @@
 # Current schemas
 
-Resolve the candidate through [active discovery](../registry/contracts.json). Each new edition includes schema.json and manifest.json. Structural validation, semantic checks and execution have different scopes.
+The 0.2.0 edition has four foundation schemas and four specialised schemas. Each directory includes a JSON Schema and its manifest.
 
-Browse the [archived 0.1.0 schemas](../archive/0.1.0/schemas/) for the earlier edition. Each 0.2.0 schema has a versioned canonical URL on OKHAM.org.
+| Purpose | Schemas |
+|---|---|
+| Describe a system | [OBC · flows](obc/0.2.0/), [OPC · policies](opc/0.2.0/), [OFR · operations](ofr/0.2.0/), [OTC · types](otc/0.2.0/) |
+| Verify work | [OLR · rules](olr/0.2.0/), [OVR · reports](ovr/0.2.0/) |
+| Reuse components and code | [OUCC · UI components](oucc/0.2.0/), [OSR · snippets](osr/0.2.0/) |
+
+Use the [active registry](../registry/contracts.json) for machine-readable discovery. To look up an earlier family such as OCC, OEC or OAP, browse the [0.1.0 schema archive](../archive/0.1.0/schemas/).

@@ -23,7 +23,7 @@ The current runtime directly reads `obj["ofr"]["operations"]`; the Memory functi
 ## Version and lifecycle
 
 - 0.2.0 is the new specification/schema edition. Artifact versions and admitted wire markers remain separate; do not mechanically renumber project data.
-- The public collection is release candidate 0.2.0-rc.1. All eight families are draft.
+- The public collection is release candidate 0.2.0-rc.2. All eight families are draft. Paths for 0.2.0 stay the same. For a repository-relative 0.1.0 schema path, add the prefix `archive/0.1.0/`. See the [schema archive](../archive/0.1.0/schemas/).
 - Every original versioned 0.1.0 file is preserved byte-for-byte. Pin schema hashes when a historical identity has divergent variants.
 - Active discovery has eight families. Explicit historical discovery retains the earlier twenty.
 - Removing OCC from discovery does not remove it from installed agent bootstrap/context resources. Those consumers require a separate migration before claiming independence from OCC.

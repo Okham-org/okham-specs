@@ -1,6 +1,6 @@
 # Changelog
 
-## Repository layout (2026-12-02)
+## 0.2.0-rc.2 (2026-12-02)
 
 - Group the 0.1.0 specifications, schemas and examples under [archive/0.1.0/](archive/0.1.0/). The three active directories contain the eight current families.
 
