@@ -18,7 +18,8 @@ def read(path):
 
 
 def validator(family, version='0.2.0'):
-    return Draft202012Validator(read(f'schemas/{family}/{version}/schema.json'),
+    root = Path('archive/0.1.0') if version == '0.1.0' else Path('.')
+    return Draft202012Validator(read(root / f'schemas/{family}/{version}/schema.json'),
                                format_checker=FormatChecker())
 
 
@@ -28,7 +29,14 @@ class CandidateRelease(unittest.TestCase):
         self.assertEqual(len(files), 192)
         for entry in files:
             with self.subTest(path=entry['path']):
-                self.assertEqual(hashlib.sha256((ROOT / entry['path']).read_bytes()).hexdigest(), entry['sha256'])
+                self.assertEqual(hashlib.sha256((ROOT / 'archive/0.1.0' / entry['path']).read_bytes()).hexdigest(), entry['sha256'])
+
+    def test_active_directories_list_only_current_families(self):
+        for area in ('schemas', 'specs', 'examples'):
+            directory = ROOT / area
+            self.assertEqual({p.name for p in directory.iterdir() if p.is_dir()}, ACTIVE)
+            for family in ACTIVE:
+                self.assertEqual({p.name for p in (directory / family).iterdir()}, {'0.2.0'})
 
     def test_active_discovery_is_separate_from_history(self):
         entries = read('registry/contracts.json')['contracts']
@@ -68,7 +76,7 @@ class CandidateRelease(unittest.TestCase):
                 validator(family).validate(read(f'examples/{family}/0.2.0/current.json'))
 
     def test_historical_ovr_disagreement_is_explicit(self):
-        original = read('examples/ovr/0.1.0/valid-report.json')
+        original = read('archive/0.1.0/examples/ovr/0.1.0/valid-report.json')
         self.assertFalse(validator('ovr', '0.1.0').is_valid(original))
         validator('ovr').validate(original)
         object_refs = copy.deepcopy(original)

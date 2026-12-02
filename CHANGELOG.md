@@ -1,5 +1,9 @@
 # Changelog
 
+## Repository layout (2026-12-02)
+
+- Group the 0.1.0 specifications, schemas and examples under [archive/0.1.0/](archive/0.1.0/). The three active directories contain the eight current families.
+
 ## 0.2.0-rc.1 (2026-12-02)
 
 - Prepare eight current-source schema/specification editions with exact provenance.

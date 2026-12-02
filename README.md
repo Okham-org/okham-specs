@@ -21,7 +21,7 @@ OBC orders the work, OPC governs a decision, OFR identifies the callable operati
 
 ## Current edition and history
 
-The [active registry](registry/contracts.json) and [version index](registry/latest.json) contain only this candidate's eight families. Historical families and editions remain in the [archive](archive/README.md), with original versioned files, dates and Git tags preserved.
+The [active registry](registry/contracts.json) and [version index](registry/latest.json) contain only this candidate's eight families. Historical families and editions remain in the [archive](archive/README.md), including the [complete 0.1.0 directory](archive/0.1.0/). The archive preserves the original files, dates and Git tags.
 
 Read the [release notes](release/0.2.0-rc.1.md), [source selection](release/source-selection.json) and [migration guide](release/MIGRATION.md). Existing clients have not been switched to this candidate. A draft is not a universal compatibility claim.
 
