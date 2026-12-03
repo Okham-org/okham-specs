@@ -1,6 +1,12 @@
 # OFR · Open Function Registry
 
-An OFR tells a caller which operation to request, what to supply and what to expect back. For example, OKHAM Memory classifies a save request before choosing how to store it. Its OFR gives this operation a stable identifier and names the types passed between the two steps.
+An Open Function Registry (OFR) is a catalogue of operations that a system offers to callers. Each entry requires an identifier, a human-readable name and an intent that describes the requested use. It can also name the values a caller supplies, the values it can expect back, and observable effects such as writing a record. A workflow or an agent can use that description to select an operation without having to know its implementation language or where its code runs.
+
+## Scope and invocation
+
+The publisher describes the operation from the caller's point of view. If the publisher omits the input or output list, that part of the signature is unspecified. A parameter name identifies a value in the call or result. Its type refers to a shared definition that the caller and the implementation can both interpret. An operation identifier can therefore be reused in several workflows, while the implementation remains a choice for the system handling the call. See the [type contract](../../otc/0.2.0/spec.md).
+
+Listing an operation makes it discoverable. To run it, a host must resolve the identifier to an implementation and check whether the caller is authorised. The registry's intent and side-effect declarations help the caller choose an operation. Permission to perform it and evidence of what happened on a particular call come from the host. A publisher who also wants to distribute source code can use the [snippet registry](../../osr/0.2.0/spec.md).
 
 ## Field reference
 
@@ -40,9 +46,9 @@ Read each table within its named object. A required field must be present whenev
 | `type` | string | Yes | Identifier of the OTC type used to interpret the value. |
 | `required` | boolean | No | Whether the value must be present when the operation is called. Schema default: `true`. |
 
-## Reading an operation
+## Example: classifying a save request in OKHAM Memory
 
-This shortened entry keeps the signature of the classifier from the full example. Here `intent` is `execute`. The schema accepts a string and leaves the vocabulary of intents to the consumer. The caller supplies `request`. The classifier returns `handoff` for the next step.
+Before storing a record, Memory classifies the request and passes the result to the next step. This shortened entry shows the signature of that classifier. Here `intent` is `execute`. The schema accepts a string and leaves the vocabulary of intents to the consumer. The caller supplies `request`. The classifier returns `handoff` for the next step.
 
 ```json
 {
@@ -66,6 +72,6 @@ This shortened entry keeps the signature of the classifier from the full example
 }
 ```
 
-The registry, operations and parameters accept extra properties. In the full example, `metadata.hostBinding` names the adapter used by Memory. A host resolves the type references, binds the implementation and checks permission before invoking it. The `intent` string alone grants no permission.
+The registry, operations and parameters accept extra properties. In the full example, `metadata.hostBinding` names the adapter used by Memory. This adapter name is specific to the Memory host.
 
 Edition 0.2.0 · [JSON Schema](../../../schemas/ofr/0.2.0/schema.json) · [Full example](../../../examples/ofr/0.2.0/current.json)

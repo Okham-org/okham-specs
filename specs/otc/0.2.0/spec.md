@@ -1,6 +1,12 @@
 # OTC · Open Type Contract
 
-An OTC gives a kind of data a shared name and describes the values it can contain. For example, the Memory operation that classifies a save request expects the type `okham.memory.type.save.request`. Its OTC tells both the caller and the receiving operation what `payload` means.
+An Open Type Contract (OTC) defines a kind of value that systems can refer to by name. Its fields describe what the value contains, what those parts mean in the domain, and which constraints they must satisfy. A producer and a consumer can refer to the same type when they exchange data, even when they represent that data differently in their own code.
+
+## Scope and validation
+
+A type author can build on an existing definition through inheritance or mixins, or give a field another named type. These relationships let a catalogue describe a domain using connected definitions. The contract can also carry guidance for presenting or handling a value, including labels, accessibility information and privacy hints.
+
+Two different documents may need checking. The OTC schema checks that the *type definition* is well formed. To check a *value* supplied by an application, a consumer resolves the referenced types and applies the constraints for instances. Clients also implement any presentation or handling hints they support. An operation can declare one of these types as its input or output. See the [function registry](../../ofr/0.2.0/spec.md).
 
 ## Field reference
 
@@ -117,9 +123,9 @@ Read each table within its named object. A required field must be present whenev
 | `rows` | integer | No | Rows for multiline input. Minimum: 1. |
 | `width` | string | No | Layout width hint. Allowed values are `full`, `half`, `third`, `quarter`, `auto`. |
 
-## Describing a type
+## Example: defining a save request in OKHAM Memory
 
-A field can carry a `description`, a semantic tag in `meaning`, a `default` or `examples`. Its boolean `required` describes whether a value of this type must include the field. In the example, `fields` declares a required object named `payload`. A save request supplies a value for `payload`. The type definition itself describes that value.
+The type `okham.memory.type.save.request` describes the value that Memory passes to its classification operation. A field can carry a `description`, a semantic tag in `meaning`, a `default` or `examples`. Its boolean `required` describes whether a value of this type must include the field. In the example, `fields` declares a required object named `payload`. A save request supplies a value for `payload`. The type definition itself describes that value.
 
 ## Constraints, relations and reuse
 

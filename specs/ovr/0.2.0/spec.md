@@ -1,6 +1,12 @@
 # OVR · Open Validation Report
 
-An OVR answers three questions about a check. What did the tool examine? Which rules did it use? What did it find? Keep the report together with the artifact or revision that was checked so another reader can interpret the result.
+An Open Validation Report (OVR) records the findings of one validation run. It identifies the target, the tool and the rulesets used, then gives a summary and the individual findings. A reviewer can follow a finding from its rule identifier to its location in the checked material and inspect the evidence the tool recorded.
+
+## Scope and interpretation
+
+The producer records what it examined and what it found. The reader can use the run details to distinguish two checks of the same target or compare findings across revisions. Keeping the checked revision and the applicable ruleset versions with the report makes that comparison reproducible. The checks themselves are described in the [linting ruleset](../../olr/0.2.0/spec.md).
+
+An empty list of findings means the producer reported none for that run. Establishing that every intended check ran requires evidence of coverage, including skipped checks. A consumer that uses a report to approve work also needs to check that the target and rules match the work under review and that the totals agree with the findings.
 
 ## Field reference
 
@@ -56,7 +62,7 @@ Each count must match the corresponding severity in this report’s `issues`. A 
 
 An issue may add a `line` or `column` (numbered from one), a `suggestedFix` and a `source`. A ruleset identifier alone may omit its exact revision. Record the version or hash separately when reproducibility depends on it. The Memory store additionally checks safe relative file paths and rejects different content submitted under an existing run identifier.
 
-## Interpreting zero findings
+## Example: interpreting a report with zero findings
 
 The example has an empty list and three zero counts. Its metadata also records `tests: 3` and `skipped: 1`. A reader can see that the report contains no findings and that one test was skipped. The counts measure different things.
 

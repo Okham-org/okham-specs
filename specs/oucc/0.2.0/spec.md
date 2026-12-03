@@ -1,6 +1,12 @@
 # OUCC · Open UI Component Contract
 
-An OUCC describes a component that a client can render. The header in the example accepts a title and subtitle. Its contract also tells a compatible renderer where to find the implementation for the `templ` engine.
+An Open UI Component Contract (OUCC) describes a reusable part of a user interface from the point of view of the application that embeds it. The publisher gives the component an identity and version and can describe the data it accepts, where child content belongs, and which events it emits. A client can use the same declaration to discover a component and understand how to interact with it.
+
+## Scope and rendering
+
+The public interface describes how the component fits into a screen. Optional rendering profiles pair an engine with an artifact that implements that interface. A client can choose a profile it supports and locate the matching artifact. The contract can also carry localisation and accessibility information for that client.
+
+The renderer and the selected artifact determine the appearance and behaviour the user actually experiences. An artifact digest can establish which file the client loaded. Keyboard operation, focus management and accessible names need to be checked in the rendered component.
 
 ## Field reference
 
@@ -40,10 +46,10 @@ Read each table within its named object. A required field must be present whenev
 | `path` | string | No | Relative path for file artifacts. |
 | `sha256` | string | No | SHA-256 checksum. Use 64 lowercase hexadecimal characters. |
 
-## Choosing an implementation
+## Example: rendering a header
 
 The optional `profiles` list describes rendering choices. Each entry requires an `engine` and an `artifact` object. The artifact requires `kind` (`file`, `uri` or `kv`). It can include a `path` and a lowercase, 64-character hexadecimal `sha256` digest. Profile and artifact objects accept additional properties.
 
-The example declares `title` and `subtitle` as string properties, names the `templ` engine, and gives the file path `header.templ` with its digest. A client using this profile needs to resolve that file and have a compatible engine. The digest lets it check the file's identity. Keyboard interaction and screen-reader behaviour require checks in the rendered component.
+The example declares `title` and `subtitle` as string properties, names the `templ` engine, and gives the file path `header.templ` with its digest. A client using this profile needs to resolve that file and have a compatible engine.
 
 Edition 0.2.0 · [JSON Schema](../../../schemas/oucc/0.2.0/schema.json) · [Full example](../../../examples/oucc/0.2.0/current.json)

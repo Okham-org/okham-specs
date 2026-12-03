@@ -1,6 +1,12 @@
 # OPC · Open Policy Contract
 
-An OPC gives a host a rule for deciding whether work may proceed. The Memory write policy evaluates `context.memoryWriteAllowed` before saving a record. The same flow can therefore run under different write permissions.
+An Open Policy Contract (OPC) expresses a rule that governs a decision. A policy author identifies where the rule applies, the facts needed to evaluate it, and the outcomes the host can act on. Several workflows can refer to the same policy when they need the same decision. Giving the policy its own identifier and version lets a team review a change to the rule separately from changes to those workflows.
+
+## Scope and enforcement
+
+The contract brings three things together. Its scope and optional target identify the work it governs. Its condition names an expression and its inputs. Its decision can describe permission to proceed, a refusal, a warning, or constraints on the operation.
+
+The host supplies the actual context, selects an evaluator that understands the expression, and enforces the applicable outcome before proceeding. A structurally valid policy can still refer to a context value the host cannot supply. The workflow that requests the decision and the function that performs the work have their own contracts. See the [business contract](../../obc/0.2.0/spec.md) and the [function registry](../../ofr/0.2.0/spec.md).
 
 ## Field reference
 
@@ -70,10 +76,10 @@ Read each table within its named object. A required field must be present whenev
 | `interaction` | string | No | Identifier of an interaction governed by this policy. |
 | `operations` | array of strings | No | Operations governed by this policy. |
 
-## Reading the result
+## Example: authorising a write in OKHAM Memory
 
-The example names CEL as its expression language and declares `context.memoryWriteAllowed` as its input. When the rule allows a write, `decision.allow.message` explains the outcome. The denial branch supplies a different message.
+The write policy names CEL as its expression language and declares `context.memoryWriteAllowed` as its input. When the rule allows a write, `decision.allow.message` explains the outcome. The denial branch supplies a different message.
 
-Both `allow` and `deny` accept an optional `code`, `message` and `log_level`. A `warn` outcome requires a `message` and can set `log_level`. A `constrain` outcome requires `constraints`, a list of strings, and can supply a `message`. The host supplies the actual context, evaluates the expression and enforces the result within its own permissions.
+Both `allow` and `deny` accept an optional `code`, `message` and `log_level`. A `warn` outcome requires a `message` and can set `log_level`. A `constrain` outcome requires `constraints`, a list of strings, and can supply a `message`.
 
 Edition 0.2.0 · [JSON Schema](../../../schemas/opc/0.2.0/schema.json) · [Full example](../../../examples/opc/0.2.0/current.json)

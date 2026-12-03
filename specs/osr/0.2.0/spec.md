@@ -1,6 +1,12 @@
 # OSR · Open Snippet Registry
 
-An OSR publishes a reusable implementation together with the environment it needs. For example, OKHAM Docs registers a Python snippet that calls its installed search tool. Before reusing it, a consumer can inspect the code, its prerequisites and the evidence for those declarations. An [OFR](../../ofr/0.2.0/spec.md) describes the operation a caller can request.
+An Open Snippet Registry (OSR) catalogues versioned pieces of source code and data templates for reuse. Each entry contains the material itself and an execution profile describing how it is intended to be used. This gives another team enough context to inspect a particular revision and judge whether it fits its own project.
+
+## Scope and reuse
+
+The publisher identifies the language, distinguishes executable code from a data template, and records the relevant environment and prerequisites. Source references explain where those declarations came from, so a consumer can inspect the basis for a compatibility claim. An [OFR](../../ofr/0.2.0/spec.md) describes the operation a caller can request. An OSR entry supplies implementation material a developer can examine and reuse.
+
+The catalogue records what the source declares or what inspection established. Installing dependencies, running the code and verifying its behaviour on a target machine belong to the consumer's build and test process. The execution profile makes that boundary explicit through its verification value, `not-executed-by-catalogue`.
 
 ## Field reference
 
@@ -87,8 +93,8 @@ For a data template, all four environment declarations must have status `not-app
 | `note` | string | Yes | What the consumer must provide. Must be nonempty. |
 | `versionConstraint` | string | No | Acceptable version or range for this prerequisite. Must be nonempty. |
 
-## Reading the required execution profile
+## Example: reusing the OKHAM Docs search snippet
 
-The Docs snippet explicitly lists Python 3.10+ and the local launcher in its requirements. Its evidence points to the declaration inspected by the catalogue. To establish that the snippet works on a particular machine, a consumer needs an execution result from that environment.
+The Python snippet calls the local OKHAM Docs search tool. It lists Python 3.10+ and the local launcher in its requirements. Its evidence points to the declaration inspected by the catalogue. To establish that the snippet works on a particular machine, a consumer needs an execution result from that environment.
 
 Edition 0.2.0 · [JSON Schema](../../../schemas/osr/0.2.0/schema.json) · [Full example](../../../examples/osr/0.2.0/current.json)

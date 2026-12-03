@@ -1,6 +1,12 @@
 # OBC · Open Business Contract
 
-An OBC describes how work moves from one step to the next. In the Memory save workflow, a classification step sends an ordinary record to one preparation step and a test suite to another. Both paths lead to authorization before storage.
+An Open Business Contract (OBC) describes how a piece of work proceeds. It breaks a process into named steps and describes how work passes between them. A team can use the same flow to explain a procedure to a colleague, review what happens at a decision point, or guide an application that carries out the work.
+
+## Scope and execution
+
+A flow can declare the data it receives and returns, the state it carries between steps, and the conditions for taking a particular branch. A step can call an operation, delegate part of the work to another flow, or refer to a policy that governs the next action. Keeping those references in the flow lets a reader trace a decision back to the rule and the operation involved.
+
+The OBC can document a process that already runs in application code. To execute it directly, a workflow engine must understand its actions and transitions, resolve the references, and carry out the selected step. Schema validation checks the flow's structure. Whether a branch reaches its intended destination depends on those bindings and the behaviour of the executor. See the [policy contract](../../opc/0.2.0/spec.md) and the [function registry](../../ofr/0.2.0/spec.md).
 
 ## Field reference
 
@@ -76,9 +82,9 @@ Additional properties are accepted.
 
 At workflow level, `inputs` and `outputs` are lists of parameters. Within a step, those names refer to objects that map values into and out of the step. The flow and its steps can each list policy references in `policies`. Workflow `metadata` can carry additional context.
 
-## Following a branch
+## Example: following a branch in OKHAM Memory
 
-In the example, the step `classify` names an OFR operation in `action.operation`. Its `transitions` use `to` for the next step and `condition` for the condition selecting it. When `context.saveRecord` holds, the target is `prepare_record`. Transition and action objects are open in this edition. An executor must interpret their fields and resolve each referenced operation, policy and target step.
+The save workflow sends ordinary records and test suites through different preparation steps. Both paths lead to authorisation before storage. In this flow, the step `classify` names an OFR operation in `action.operation`. Its `transitions` use `to` for the next step and `condition` for the condition selecting it. When `context.saveRecord` holds, the target is `prepare_record`. Transition and action objects are open in this edition. An executor must interpret their fields and resolve each referenced operation, policy and target step.
 
 A step can declare emitted `events`, a duration in `timeout`, and a `retry` object with `maxAttempts` (at least one), `delay` and `backoff` (`fixed`, `linear` or `exponential`). These settings tell the executor how to handle a step that takes too long or fails.
 

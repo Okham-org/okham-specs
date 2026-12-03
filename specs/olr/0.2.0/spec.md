@@ -1,6 +1,12 @@
 # OLR · Open Linting Ruleset
 
-An OLR groups the checks a team wants to apply to its work. Each rule selects the documents to inspect, identifies a check the runner can perform, and gives the reader a useful message when a document fails.
+An Open Linting Ruleset (OLR) describes a collection of checks that a team wants to apply consistently. It gives each rule an identifier, selects the documents to which it applies, and names the assertion that should be evaluated. Versioning the collection lets projects share it and lets reviewers establish which rules a particular check was meant to apply.
+
+## Scope and evaluation
+
+For each rule, the publisher describes how to select the target, which parameters to pass to the assertion, and how to report a violation. This can describe a check on a business convention or a contract field as readily as a code-style check, provided the runner implements that assertion.
+
+The runner locates the documents and executes the check. Validating the ruleset itself establishes that the instructions have the expected structure. To find out which checks ran against a particular target and what they found, consult the result of that run. See the [validation report](../../ovr/0.2.0/spec.md).
 
 ## Field reference
 
@@ -50,10 +56,8 @@ Additional properties are accepted.
 | `documentKind` | string | Yes | Document kind recognised by the runner, for example `note`. Must be nonempty. |
 | `globs` | array of strings | Yes | Filename patterns used to find the documents. At least one entry is required. Each entry must be nonempty. |
 
-## From a rule to a finding
+## Example: checking a field in OKHAM Memory
 
 The published Memory rule selects documents of kind `note` under `note/*.json`. Its assertion is `memory.field_validation`, with `params.check` set to `FIELD-TYPE`. A runner implementing that assertion checks whether the stored value satisfies its resolved field contract. A mismatch produces an error with the rule's message.
-
-The OLR records what to check. An [OVR](../../ovr/0.2.0/spec.md) records the findings of a particular run. Validating the OLR checks its structure. Applying it also requires a runner that understands its assertion and parameters.
 
 Edition 0.2.0 · [JSON Schema](../../../schemas/olr/0.2.0/schema.json) · [Full example](../../../examples/olr/0.2.0/current.json)
