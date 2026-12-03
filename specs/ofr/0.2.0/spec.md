@@ -1,35 +1,44 @@
-# OFR — Open Function Registry
+# OFR · Open Function Registry
 
-- Specification/schema edition: 0.2.0
-- Status: draft in release candidate 0.2.0-rc.1
-- Prepared: 2026-11-22
-- Schema: [schema.json](../../../schemas/ofr/0.2.0/schema.json)
-- Current example: [current.json](../../../examples/ofr/0.2.0/current.json)
+An OFR tells a caller which operation to request, what to supply and what to expect back. For example, OKHAM Memory classifies a save request before choosing how to store it. Its OFR gives this operation a stable identifier and names the types passed between the two steps.
 
-## Purpose
+## What a registry must contain
 
-Describe callable operations and their typed inputs, outputs and declared effects.
-
-## Source and conformance
-
-This edition is derived from the currently selected OKHAM validation resources and concrete examples, identified in [source-selection.json](../../../release/source-selection.json). Historical GitHub text is not assumed correct when it disagrees with those sources.
-
-The linked JSON Schema defines structural admission. The implementation notes below delimit semantic validation and execution. A schema pass alone is not a claim of full behavioral conformance. Historical 0.1.0 sources remain unchanged.
-
-## Document fields
-
-| Field | Presence | Meaning |
+| Where | Required fields | What they describe |
 |---|---|---|
-| `ofr` | Required | See linked schema for shape and constraints. |
+| Document | `ofr` | Object containing the registry. |
+| Inside `ofr` | `version`, `operations` | The registry format marker (a string) and the array of operation declarations. The schema accepts an empty array. |
+| Each operation | `id`, `name`, `intent` | A catalogue identifier, a human-readable name and a string describing the requested use. An ID has at least four dot-separated segments. Each begins with a lowercase letter and continues with lowercase letters or digits. |
+| Each entry in `inputs` or `outputs`, when supplied | `name`, `type` | The parameter name and the string that identifies its OTC type. The caller uses the name to locate the value and the type to interpret it. |
 
-Nested requirements, patterns, enums and extension points are defined by the schema, including its `$defs`. Additional properties are admitted only where that schema permits them.
+An operation can also declare its own `version`, a `description`, arrays of `inputs` and `outputs`, and `sideEffects`, an array of strings describing observable effects such as writing a record. An empty `sideEffects` array declares that the operation has none. Omitting it leaves this information unspecified. A parameter can carry a boolean `required` flag. Its schema default is `true`. This flag describes the value the operation expects when called.
 
-## Semantics and implementation boundaries
+## Reading an operation
 
-An OFR document must contain the `ofr` envelope with its version and operation list. Each operation requires an identity, name and intent; the schema defines the admitted parameter shape. Operation bindings, implementations and authorization belong to the executing tool or runtime. The candidate explicitly requires the envelope because current consumers dereference it; the old structural schema accidentally accepted an empty object. This does not claim that every source function is documented or safe to execute.
+This shortened entry keeps the signature of the classifier from the full example. Here `intent` is `execute`. The schema accepts a string and leaves the vocabulary of intents to the consumer. The caller supplies `request`. The classifier returns `handoff` for the next step.
 
-## Versions and existing artifacts
+```json
+{
+  "ofr": {
+    "version": "0.1.0",
+    "operations": [
+      {
+        "id": "okham.memory.operation.save.classify",
+        "name": "classify typed save",
+        "intent": "execute",
+        "inputs": [
+          {"name": "request", "type": "okham.memory.type.save.request"}
+        ],
+        "outputs": [
+          {"name": "handoff", "type": "okham.memory.type.save.classified"}
+        ],
+        "sideEffects": []
+      }
+    ]
+  }
+}
+```
 
-The schema edition is 0.2.0. An artifact's own version, and any embedded legacy wire marker such as `ovr`, `otc`, `component`, `policy` or `ofr.version`, are separate values. This edition preserves the marker constraints used by current validators; it does not silently relabel existing artifacts. The supplied current examples therefore retain their original markers. A producer must document which schema edition and content hash it validated against; an embedded 0.1.0 marker alone cannot distinguish the historical divergent schemas.
+The registry, operations and parameters accept extra properties. In the full example, `metadata.hostBinding` names the adapter used by Memory. A host resolves the type references, binds the implementation and checks permission before invoking it. The `intent` string alone grants no permission.
 
-See [migration](../../../release/MIGRATION.md) for source differences and consumer boundaries. This draft has no publication timestamp or stable designation.
+Edition 0.2.0 · [JSON Schema](../../../schemas/ofr/0.2.0/schema.json) · [Full example](../../../examples/ofr/0.2.0/current.json) · [Castellano](spec.es.md)

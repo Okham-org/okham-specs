@@ -1,40 +1,27 @@
-# OSR — Open Snippet Registry
+# OSR · Open Snippet Registry
 
-- Specification/schema edition: 0.2.0
-- Status: draft in release candidate 0.2.0-rc.1
-- Prepared: 2026-11-22
-- Schema: [schema.json](../../../schemas/osr/0.2.0/schema.json)
-- Current example: [current.json](../../../examples/osr/0.2.0/current.json)
+An OSR publishes a reusable implementation together with the environment it needs. For example, OKHAM Docs registers a Python snippet that calls its installed search tool. Before reusing it, a consumer can inspect the code, its prerequisites and the evidence for those declarations. An [OFR](../../ofr/0.2.0/spec.md) describes the operation a caller can request.
 
-## Purpose
+## Registry and snippets
 
-Describe reusable snippets with explicit execution profiles, platform requirements and verification evidence.
-
-## Source and conformance
-
-This edition is derived from the currently selected OKHAM validation resources and concrete examples, identified in [source-selection.json](../../../release/source-selection.json). Historical GitHub text is not assumed correct when it disagrees with those sources.
-
-The linked JSON Schema defines structural admission. The implementation notes below delimit semantic validation and execution. A schema pass alone is not a claim of full behavioral conformance. Historical 0.1.0 sources remain unchanged.
-
-## Document fields
-
-| Field | Presence | Meaning |
+| Where | Required fields | Meaning |
 |---|---|---|
-| `description` | Required | See linked schema for shape and constraints. |
-| `id` | Required | See linked schema for shape and constraints. |
-| `metadata` | Optional | See linked schema for shape and constraints. |
-| `name` | Required | See linked schema for shape and constraints. |
-| `osr` | Required | See linked schema for shape and constraints. |
-| `snippets` | Required | See linked schema for shape and constraints. |
+| Registry | `osr`, `id`, `name`, `description`, `snippets` | Give the format marker, qualified identifier, name and purpose. Include at least one snippet. Optional `metadata` can describe the collection. |
+| Each snippet | `id`, `name`, `version`, `language`, `content`, `execution` | Identify this implementation and its version, state its language, provide the content and describe its execution environment. |
+| Structured `content` | `format`, `body` | Content can be a plain string. When it is an object, both the format and the text body are required. |
 
-Nested requirements, patterns, enums and extension points are defined by the schema, including its `$defs`. Additional properties are admitted only where that schema permits them.
+A snippet may also specify `description`, `license`, `tags`, `dependencies` and `compatibility`. Check the particular version, licence and environment before reusing its code.
 
-## Semantics and implementation boundaries
+## Reading the required execution profile
 
-Every snippet requires its execution profile in this current application-package shape. The profile records language, mode, runtime, operating systems, platforms, architectures, requirements, evidence and verification. These are declarations, not permission to execute code and not proof of successful verification. A consumer must check requirements and evidence for the requested environment. A snippet is implementation material; an OFR operation describes the callable contract. The current application-package validator, rather than the older permissive memory-side OSR copy, is the selected source.
+| Fields in `execution` | What to provide |
+|---|---|
+| `typeRef`, `languageRef`, `mode` | Use `okham.engineering.type.execution.profile`, a qualified language identifier, and either `executable` or `data-template`. |
+| `runtime`, `operatingSystems`, `platforms`, `architectures` | Each requires `status` and `refs`. A `declared` status needs one or more distinct references. Use an empty list with `not-declared` or `not-applicable`. For a data template all four statuses must be `not-applicable`. For executable code the runtime status must be `declared` or `not-declared`. |
+| `requirements` | A list of prerequisites. Each entry requires `name` and `note` and may include `versionConstraint`. |
+| `evidence` | Requires `basis` (`source-declaration` or `source-inspection`), a `note` and at least one item in `pointers`. Each item identifies a source `path` and a `pointer` within it. |
+| `verification` | The required literal is `not-executed-by-catalogue`. The catalogue has inspected or recorded the source without running the snippet. |
 
-## Versions and existing artifacts
+The Docs snippet explicitly lists Python 3.10+ and the local launcher in its requirements. Its evidence points to the declaration inspected by the catalogue. To establish that the snippet works on a particular machine, a consumer needs an execution result from that environment.
 
-The schema edition is 0.2.0. An artifact's own version, and any embedded legacy wire marker such as `ovr`, `otc`, `component`, `policy` or `ofr.version`, are separate values. This edition preserves the marker constraints used by current validators; it does not silently relabel existing artifacts. The supplied current examples therefore retain their original markers. A producer must document which schema edition and content hash it validated against; an embedded 0.1.0 marker alone cannot distinguish the historical divergent schemas.
-
-See [migration](../../../release/MIGRATION.md) for source differences and consumer boundaries. This draft has no publication timestamp or stable designation.
+Edition 0.2.0 · [JSON Schema](../../../schemas/osr/0.2.0/schema.json) · [Full example](../../../examples/osr/0.2.0/current.json) · [Castellano](spec.es.md)

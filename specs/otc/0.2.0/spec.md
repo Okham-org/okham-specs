@@ -1,51 +1,23 @@
-# OTC — Open Type Contract
+# OTC · Open Type Contract
 
-- Specification/schema edition: 0.2.0
-- Status: draft in release candidate 0.2.0-rc.1
-- Prepared: 2026-11-22
-- Schema: [schema.json](../../../schemas/otc/0.2.0/schema.json)
-- Current example: [current.json](../../../examples/otc/0.2.0/current.json)
+An OTC gives a kind of data a shared name and describes the values it can contain. For example, the Memory operation that classifies a save request expects the type `okham.memory.type.save.request`. Its OTC tells both the caller and the receiving operation what `payload` means.
 
-## Purpose
+## Describing a type
 
-Describe structured types, fields and constraints shared by project records and operations.
-
-## Source and conformance
-
-This edition is derived from the currently selected OKHAM validation resources and concrete examples, identified in [source-selection.json](../../../release/source-selection.json). Historical GitHub text is not assumed correct when it disagrees with those sources.
-
-The linked JSON Schema defines structural admission. The implementation notes below delimit semantic validation and execution. A schema pass alone is not a claim of full behavioral conformance. Historical 0.1.0 sources remain unchanged.
-
-## Document fields
-
-| Field | Presence | Meaning |
+| Where | Required fields | Meaning |
 |---|---|---|
-| `abstract` | Optional | If true, type cannot be instantiated directly |
-| `deprecated` | Optional | If true, type is deprecated |
-| `deprecatedReason` | Optional | Reason for deprecation |
-| `description` | Required | Purpose description of the type |
-| `examples` | Optional | Example values |
-| `extends` | Optional | Parent type ID to inherit from |
-| `fields` | Required | Field definitions |
-| `id` | Required | Unique namespaced type identifier |
-| `implementations` | Optional | Language-specific bindings |
-| `metadata` | Optional | Additional metadata |
-| `mixins` | Optional | Mixin type IDs for composition |
-| `name` | Required | Human-readable type name |
-| `otc` | Required | OTC specification version |
-| `schema` | Optional | JSON Schema representation |
-| `status` | Optional | Stability status |
-| `tags` | Optional | Classification tags |
-| `version` | Optional | Type version (semver) |
+| Type definition | `otc`, `id`, `name`, `description`, `fields` | Give the format marker, qualified type identifier, display name, purpose and a list of at least one field. |
+| Each field | `name`, `type` | Use a local field name beginning with a lowercase letter. Choose a primitive (`string`, `integer`, `number`, `boolean`, `array`, `object`, `null`) or a qualified type reference prefixed with `$ref:`. |
 
-Nested requirements, patterns, enums and extension points are defined by the schema, including its `$defs`. Additional properties are admitted only where that schema permits them.
+A field can carry a `description`, a semantic tag in `meaning`, a `default` or `examples`. Its boolean `required` describes whether a value of this type must include the field. In the example, `fields` declares a required object named `payload`. A save request supplies a value for `payload`. The type definition itself describes that value.
 
-## Semantics and implementation boundaries
+## Constraints, relations and reuse
 
-The selected current schema uses qualified global identities. Field names are local to the type. An instance referencing a type is a separate artifact: validating a type definition does not validate an arbitrary instance of that type. Resolve the exact referenced type and use its instance validation rules. UI, privacy and accessibility hints do not themselves enforce application behavior.
+- Put limits on a field in `constraints`. For example, `enum` enumerates allowed values, `minLength` bounds a string, and `minimum` bounds a number. The schema also defines limits for arrays, patterns, formats and nullability.
+- Use `extends` for one parent type and `mixins` for a list of type references to compose. A field can refer to another type, for example `$ref:example.orders.type.customer`. Resolving these references requires the referenced definitions.
+- Use `hints.ui`, `hints.i18n`, `hints.a11y` or `hints.privacy` on a field to guide presentation and handling. A consumer implements the indicated behaviour.
+- At type level, `schema` can carry JSON Schema for validating instances. `examples` supplies example values and `implementations` can describe language-specific bindings. `version`, `status`, `abstract`, `deprecated`, `deprecatedReason`, `tags` and `metadata` describe the type's lifecycle and catalogue entry.
 
-## Versions and existing artifacts
+Validate the definition against the OTC schema. To check a particular save request, resolve its type and validate the request against the rules for instances of that type.
 
-The schema edition is 0.2.0. An artifact's own version, and any embedded legacy wire marker such as `ovr`, `otc`, `component`, `policy` or `ofr.version`, are separate values. This edition preserves the marker constraints used by current validators; it does not silently relabel existing artifacts. The supplied current examples therefore retain their original markers. A producer must document which schema edition and content hash it validated against; an embedded 0.1.0 marker alone cannot distinguish the historical divergent schemas.
-
-See [migration](../../../release/MIGRATION.md) for source differences and consumer boundaries. This draft has no publication timestamp or stable designation.
+Edition 0.2.0 · [JSON Schema](../../../schemas/otc/0.2.0/schema.json) · [Full example](../../../examples/otc/0.2.0/current.json) · [Castellano](spec.es.md)

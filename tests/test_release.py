@@ -127,7 +127,7 @@ class CandidateRelease(unittest.TestCase):
 
     def test_current_document_links_resolve(self):
         docs = [ROOT / 'README.md', *ROOT.glob('release/*.md'), *ROOT.glob('*/README.md'),
-                *ROOT.glob('specs/*/0.2.0/spec.md')]
+                *ROOT.glob('specs/*/0.2.0/spec*.md')]
         for path in docs:
             for link in re.findall(r'\]\(([^)]+)\)', path.read_text()):
                 url = urlsplit(link)
@@ -135,6 +135,19 @@ class CandidateRelease(unittest.TestCase):
                     continue
                 with self.subTest(document=str(path.relative_to(ROOT)), link=link):
                     self.assertTrue((path.parent / unquote(url.path)).exists())
+
+    def test_documented_ofr_signature_matches_the_published_example(self):
+        operation = read('examples/ofr/0.2.0/current.json')['ofr']['operations'][0]
+        for filename in ('spec.md', 'spec.es.md'):
+            with self.subTest(document=filename):
+                document = (ROOT / 'specs/ofr/0.2.0' / filename).read_text()
+                blocks = re.findall(r'```json\n(.*?)\n```', document, re.S)
+                self.assertEqual(len(blocks), 1)
+                registry = json.loads(blocks[0])
+                validator('ofr').validate(registry)
+                [signature] = registry['ofr']['operations']
+                for key in ('id', 'name', 'intent', 'inputs', 'outputs', 'sideEffects'):
+                    self.assertEqual(signature[key], operation[key])
 
 
 if __name__ == '__main__':

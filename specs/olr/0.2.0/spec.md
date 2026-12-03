@@ -1,39 +1,21 @@
-# OLR — Open Linting Ruleset
+# OLR · Open Linting Ruleset
 
-- Specification/schema edition: 0.2.0
-- Status: draft in release candidate 0.2.0-rc.1
-- Prepared: 2026-11-22
-- Schema: [schema.json](../../../schemas/olr/0.2.0/schema.json)
-- Current example: [current.json](../../../examples/olr/0.2.0/current.json)
+An OLR groups the checks a team wants to apply to its work. Each rule selects the documents to inspect, identifies a check the runner can perform, and gives the reader a useful message when a document fails.
 
-## Purpose
+## How a rule is read
 
-Describe portable linting rules in the profile admitted by the current OKHAM catalogue runner.
-
-## Source and conformance
-
-This edition is derived from the currently selected OKHAM validation resources and concrete examples, identified in [source-selection.json](../../../release/source-selection.json). Historical GitHub text is not assumed correct when it disagrees with those sources.
-
-The linked JSON Schema defines structural admission. The implementation notes below delimit semantic validation and execution. A schema pass alone is not a claim of full behavioral conformance. Historical 0.1.0 sources remain unchanged.
-
-## Document fields
-
-| Field | Presence | Meaning |
+| Where | Required fields | Meaning |
 |---|---|---|
-| `rulesetId` | Required | See linked schema for shape and constraints. |
-| `version` | Required | See linked schema for shape and constraints. |
-| `description` | Optional | See linked schema for shape and constraints. |
-| `metadata` | Required | See linked schema for shape and constraints. |
-| `rules` | Required | See linked schema for shape and constraints. |
+| Ruleset | `rulesetId`, `version`, `metadata`, `rules` | Identify the set and its version. `metadata.namespace` is required and starts with `okham.`. Include at least one rule. An optional `description` explains what the set covers. |
+| Rule identity | `ruleId`, `severity`, `scope` | Identify the rule, classify its findings as `error`, `warn` or `info`, and name the area being checked. |
+| Selection | `selector` | Requires `documentKind` and `globs`. Name the kind of document and give at least one filename pattern. |
+| Evaluation | `assert`, `params` | Name the assertion implemented by the runner and supply its parameters as an object. |
+| Finding | `message` | Explain the failed condition. The optional `suggestedFix` can tell the reader how to correct it. |
 
-Nested requirements, patterns, enums and extension points are defined by the schema, including its `$defs`. Additional properties are admitted only where that schema permits them.
+## From a rule to a finding
 
-## Semantics and implementation boundaries
+The published Memory rule selects documents of kind `note` under `note/*.json`. Its assertion is `memory.field_validation`, with `params.check` set to `FIELD-TYPE`. A runner implementing that assertion checks whether the stored value satisfies its resolved field contract. A mismatch produces an error with the rule's message.
 
-This is the current catalogue-rules profile, not a promise to support every assertion from earlier drafts. `metadata.namespace`, rule identifiers, selectors and assertion parameters follow the linked schema. Each runner must state which assertion names it implements and what they check. Schema validation cannot evaluate assertions or resolve all references. OAS and OCS from the historical collection are not implicit dependencies of this edition. Rules and reports remain useful without an OBC execution engine.
+The OLR records what to check. An [OVR](../../ovr/0.2.0/spec.md) records the findings of a particular run. Validating the OLR checks its structure. Applying it also requires a runner that understands its assertion and parameters.
 
-## Versions and existing artifacts
-
-The schema edition is 0.2.0. An artifact's own version, and any embedded legacy wire marker such as `ovr`, `otc`, `component`, `policy` or `ofr.version`, are separate values. This edition preserves the marker constraints used by current validators; it does not silently relabel existing artifacts. The supplied current examples therefore retain their original markers. A producer must document which schema edition and content hash it validated against; an embedded 0.1.0 marker alone cannot distinguish the historical divergent schemas.
-
-See [migration](../../../release/MIGRATION.md) for source differences and consumer boundaries. This draft has no publication timestamp or stable designation.
+Edition 0.2.0 · [JSON Schema](../../../schemas/olr/0.2.0/schema.json) · [Full example](../../../examples/olr/0.2.0/current.json) · [Castellano](spec.es.md)

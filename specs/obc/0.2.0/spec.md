@@ -1,44 +1,22 @@
-# OBC — Open Business Contract
+# OBC · Open Business Contract
 
-- Specification/schema edition: 0.2.0
-- Status: draft in release candidate 0.2.0-rc.1
-- Prepared: 2026-11-22
-- Schema: [schema.json](../../../schemas/obc/0.2.0/schema.json)
-- Current example: [current.json](../../../examples/obc/0.2.0/current.json)
+An OBC describes how work moves from one step to the next. In the Memory save workflow, a classification step sends an ordinary record to one preparation step and a test suite to another. Both paths lead to authorization before storage.
 
-## Purpose
+## Defining the workflow
 
-Describe ordered or branching behavior through named steps and transitions.
-
-## Source and conformance
-
-This edition is derived from the currently selected OKHAM validation resources and concrete examples, identified in [source-selection.json](../../../release/source-selection.json). Historical GitHub text is not assumed correct when it disagrees with those sources.
-
-The linked JSON Schema defines structural admission. The implementation notes below delimit semantic validation and execution. A schema pass alone is not a claim of full behavioral conformance. Historical 0.1.0 sources remain unchanged.
-
-## Document fields
-
-| Field | Presence | Meaning |
+| Part | Required | How to use it |
 |---|---|---|
-| `description` | Required | Purpose description. |
-| `id` | Required | Unique flow identifier. |
-| `inputs` | Optional | Typed input parameters (OTC references). |
-| `metadata` | Optional | Additional metadata. |
-| `name` | Required | Human-readable flow name. |
-| `outputs` | Optional | Typed output values (OTC references). |
-| `policies` | Optional | Governance policies (OPC references). |
-| `state` | Optional | Business state tracked during execution. |
-| `steps` | Required | Flow steps. |
-| `version` | Optional | Flow version (semver). |
+| Workflow | `id`, `name`, `description`, `steps` | Give the flow a qualified catalogue ID and explain its purpose. Include at least one step. The optional `version` has three numeric parts. |
+| Each step | `id`, `type`, `description` | Name the step within this flow. Choose `action`, `decision`, `subflow` or `event` and explain what happens there. |
+| Each workflow input or output, if declared | `name`, `type` | Give the parameter a local name and a qualified OTC type reference. Optional fields are `description`, `default` and the boolean `required` (schema default `true`). |
+| `state`, if declared | `type` | Identify the type of the working state. Use `initial` to supply its starting object. |
 
-Nested requirements, patterns, enums and extension points are defined by the schema, including its `$defs`. Additional properties are admitted only where that schema permits them.
+At workflow level, `inputs` and `outputs` are lists of parameters. Within a step, those names refer to objects that map values into and out of the step. The flow and its steps can each list policy references in `policies`. Workflow `metadata` can carry additional context.
 
-## Semantics and implementation boundaries
+## Following a branch
 
-Step identifiers are local; flow and referenced type identifiers are global. An implementation must resolve transitions, policy references and bound operations before claiming executable behavior. The schema alone does not prove that transitions reach existing steps or that an operation can run. The runtime catalogue is the basis here; Memory has a more permissive legacy-identity admission profile, which is not silently substituted for this public schema. No scheduler or state machine is required merely to read an OBC.
+In the example, the step `classify` names an OFR operation in `action.operation`. Its `transitions` use `to` for the next step and `condition` for the condition selecting it. When `context.saveRecord` holds, the target is `prepare_record`. Transition and action objects are open in this edition. An executor must interpret their fields and resolve each referenced operation, policy and target step.
 
-## Versions and existing artifacts
+A step can declare emitted `events`, a duration in `timeout`, and a `retry` object with `maxAttempts` (at least one), `delay` and `backoff` (`fixed`, `linear` or `exponential`). These settings tell the executor how to handle a step that takes too long or fails.
 
-The schema edition is 0.2.0. An artifact's own version, and any embedded legacy wire marker such as `ovr`, `otc`, `component`, `policy` or `ofr.version`, are separate values. This edition preserves the marker constraints used by current validators; it does not silently relabel existing artifacts. The supplied current examples therefore retain their original markers. A producer must document which schema edition and content hash it validated against; an embedded 0.1.0 marker alone cannot distinguish the historical divergent schemas.
-
-See [migration](../../../release/MIGRATION.md) for source differences and consumer boundaries. This draft has no publication timestamp or stable designation.
+Edition 0.2.0 · [JSON Schema](../../../schemas/obc/0.2.0/schema.json) · [Full example](../../../examples/obc/0.2.0/current.json) · [Castellano](spec.es.md)
