@@ -136,18 +136,70 @@ class CandidateRelease(unittest.TestCase):
                 with self.subTest(document=str(path.relative_to(ROOT)), link=link):
                     self.assertTrue((path.parent / unquote(url.path)).exists())
 
+    def test_field_tables_match_the_schema_for_each_object(self):
+        for family in sorted(ACTIVE):
+            schema = read(f'schemas/{family}/0.2.0/schema.json')
+            directory = ROOT / f'specs/{family}/0.2.0'
+            self.assertEqual(list(directory.glob('spec*.md')), [directory / 'spec.md'])
+            document = (directory / 'spec.md').read_text()
+            tables = {}
+            for section in re.split(r'(?m)^#{2,3} ', document)[1:]:
+                title, _, body = section.partition('\n')
+                if title != 'Document' and not title.startswith('`'):
+                    continue
+                rows = re.findall(r'^\| `([^`]+)` \| ([^|]+?) \| (Yes|No) \| (.+?) \|$', body, re.M)
+                fields = {name: (kind, presence) for name, kind, presence, meaning in rows if meaning.strip()}
+                self.assertEqual(len(fields), len(rows))
+                for path in re.findall(r'`([^`]+)`', title) or ['']:
+                    self.assertNotIn(path, tables)
+                    tables[path] = fields
+            self.assertEqual(tables, self.schema_field_tables(schema), family)
+
+    @staticmethod
+    def schema_field_tables(schema):
+        tables = {}
+
+        def resolve(node):
+            return schema['$defs'][node['$ref'].split('/')[-1]] if '$ref' in node else node
+
+        def kind(node):
+            node = resolve(node)
+            if node.get('type') == 'array':
+                item = kind(node.get('items', {}))
+                return 'array of ' + {'any JSON value': 'values', 'object': 'objects', 'string': 'strings'}[item]
+            if 'type' in node:
+                return node['type']
+            if 'oneOf' in node:
+                return ' or '.join(kind(branch) for branch in node['oneOf'])
+            return 'string' if 'enum' in node else 'any JSON value'
+
+        def visit(node, path):
+            node = resolve(node)
+            if 'properties' in node:
+                tables[path] = {
+                    name: (kind(child), 'Yes' if name in node.get('required', []) else 'No')
+                    for name, child in node['properties'].items()
+                }
+                for name, child in node['properties'].items():
+                    visit(child, f'{path}.{name}' if path else name)
+            if 'items' in node:
+                visit(node['items'], path + '[]')
+            for branch in node.get('oneOf', []):
+                visit(branch, path)
+
+        visit(schema, '')
+        return tables
+
     def test_documented_ofr_signature_matches_the_published_example(self):
         operation = read('examples/ofr/0.2.0/current.json')['ofr']['operations'][0]
-        for filename in ('spec.md', 'spec.es.md'):
-            with self.subTest(document=filename):
-                document = (ROOT / 'specs/ofr/0.2.0' / filename).read_text()
-                blocks = re.findall(r'```json\n(.*?)\n```', document, re.S)
-                self.assertEqual(len(blocks), 1)
-                registry = json.loads(blocks[0])
-                validator('ofr').validate(registry)
-                [signature] = registry['ofr']['operations']
-                for key in ('id', 'name', 'intent', 'inputs', 'outputs', 'sideEffects'):
-                    self.assertEqual(signature[key], operation[key])
+        document = (ROOT / 'specs/ofr/0.2.0' / 'spec.md').read_text()
+        blocks = re.findall(r'```json\n(.*?)\n```', document, re.S)
+        self.assertEqual(len(blocks), 1)
+        registry = json.loads(blocks[0])
+        validator('ofr').validate(registry)
+        [signature] = registry['ofr']['operations']
+        for key in ('id', 'name', 'intent', 'inputs', 'outputs', 'sideEffects'):
+            self.assertEqual(signature[key], operation[key])
 
 
 if __name__ == '__main__':

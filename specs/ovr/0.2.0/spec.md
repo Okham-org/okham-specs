@@ -2,14 +2,57 @@
 
 An OVR answers three questions about a check. What did the tool examine? Which rules did it use? What did it find? Keep the report together with the artifact or revision that was checked so another reader can interpret the result.
 
-## Contents of a report
+## Field reference
 
-| Part | Required fields | Meaning |
-|---|---|---|
-| Document | `ovr`, `run`, `summary`, `issues` | Format marker, run description, finding counts and the list of findings. An empty `issues` list is valid. An optional `metadata` object can record more about the run. |
-| `run` | `runId`, `timestamp`, `tool`, `rulesets`, `target` | Identify the run, give its date and time, name the tool, list at least one ruleset identifier as a string, and identify the target. An optional `baseline` names a comparison point. |
-| `summary` | `errors`, `warnings`, `infos` | Three nonnegative integers. Each must count the corresponding `error`, `warn` or `info` entries in this report's `issues`. Check that equality separately from JSON Schema validation. |
-| Each issue | `ruleId`, `severity`, `message`, `file`, `jsonPointer`, `evidence` | Identify the rule, classify and explain the finding, locate it in the document and provide the evidence. `evidence` can carry any JSON value. |
+Read each table within its named object. A required field must be present whenever that object is supplied. Brackets (`[]`) denote one array entry. Each object in the tables accepts only its listed fields.
+
+### Document
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `ovr` | string | Yes | OVR version string (SemVer). Use three dot-separated numbers. |
+| `run` | object | Yes | Identifies the check that produced these findings. |
+| `summary` | object | Yes | Counts of findings by severity in this report. |
+| `issues` | array of objects | Yes | Individual findings. An empty list records zero findings. |
+| `metadata` | object | No | Additional context supplied by the producer. |
+
+### `run`
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `runId` | string | Yes | Identifier of this run. |
+| `timestamp` | string | Yes | Date and time recorded by the producer for the run. Format: `date-time`. |
+| `tool` | string | Yes | Tool that performed the check. |
+| `rulesets` | array of strings | Yes | Identifiers of the rulesets used. At least one entry is required. |
+| `target` | string | Yes | Document, revision or other target that was checked. |
+| `baseline` | string | No | Comparison point for this run. |
+
+### `summary`
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `errors` | integer | Yes | Number of findings with severity `error`. Minimum: 0. |
+| `warnings` | integer | Yes | Number of findings with severity `warn`. Minimum: 0. |
+| `infos` | integer | Yes | Number of findings with severity `info`. Minimum: 0. |
+
+Each count must match the corresponding severity in this report’s `issues`. A consumer checks the counts separately from JSON Schema validation.
+
+### `issues[]`
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `ruleId` | string | Yes | Identifier of the rule that produced the finding. |
+| `severity` | string | Yes | Classification assigned to the finding. Allowed values are `error`, `warn`, `info`. |
+| `message` | string | Yes | What the check found. |
+| `file` | string | Yes | File in which the problem was found. |
+| `jsonPointer` | string | Yes | JSON Pointer locating the value within the document. |
+| `evidence` | any JSON value | Yes | Value or record supporting the finding. |
+| `column` | integer | No | Column in the source line, counting from one. Minimum: 1. |
+| `line` | integer | No | Line of the source file, counting from one. Minimum: 1. |
+| `source` | string | No | Origin of the finding, as identified by its producer. |
+| `suggestedFix` | string | No | Proposed correction. |
+
+## Contents of a report
 
 An issue may add a `line` or `column` (numbered from one), a `suggestedFix` and a `source`. A ruleset identifier alone may omit its exact revision. Record the version or hash separately when reproducibility depends on it. The Memory store additionally checks safe relative file paths and rejects different content submitted under an existing run identifier.
 
@@ -19,4 +62,4 @@ The example has an empty list and three zero counts. Its metadata also records `
 
 In a paged report the summary counts the findings on that page. Memory can record totals in `metadata.totalSummary`. It can also derive a run identifier from the evaluation inputs and result, and use the target's update time. Consult the producer's timestamp convention before treating such a report as evidence of a fresh run.
 
-Edition 0.2.0 · [JSON Schema](../../../schemas/ovr/0.2.0/schema.json) · [Full example](../../../examples/ovr/0.2.0/current.json) · [Castellano](spec.es.md)
+Edition 0.2.0 · [JSON Schema](../../../schemas/ovr/0.2.0/schema.json) · [Full example](../../../examples/ovr/0.2.0/current.json)

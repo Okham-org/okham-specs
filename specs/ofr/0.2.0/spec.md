@@ -2,16 +2,43 @@
 
 An OFR tells a caller which operation to request, what to supply and what to expect back. For example, OKHAM Memory classifies a save request before choosing how to store it. Its OFR gives this operation a stable identifier and names the types passed between the two steps.
 
-## What a registry must contain
+## Field reference
 
-| Where | Required fields | What they describe |
-|---|---|---|
-| Document | `ofr` | Object containing the registry. |
-| Inside `ofr` | `version`, `operations` | The registry format marker (a string) and the array of operation declarations. The schema accepts an empty array. |
-| Each operation | `id`, `name`, `intent` | A catalogue identifier, a human-readable name and a string describing the requested use. An ID has at least four dot-separated segments. Each begins with a lowercase letter and continues with lowercase letters or digits. |
-| Each entry in `inputs` or `outputs`, when supplied | `name`, `type` | The parameter name and the string that identifies its OTC type. The caller uses the name to locate the value and the type to interpret it. |
+Read each table within its named object. A required field must be present whenever that object is supplied. Brackets (`[]`) denote one array entry. Each object in the tables accepts additional properties.
 
-An operation can also declare its own `version`, a `description`, arrays of `inputs` and `outputs`, and `sideEffects`, an array of strings describing observable effects such as writing a record. An empty `sideEffects` array declares that the operation has none. Omitting it leaves this information unspecified. A parameter can carry a boolean `required` flag. Its schema default is `true`. This flag describes the value the operation expects when called.
+### Document
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `ofr` | object | Yes | Registry envelope. It holds the format version and the operations offered to callers. |
+
+### `ofr`
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `version` | string | Yes | Format version used by this registry. The schema accepts a string. |
+| `operations` | array of objects | Yes | Operations offered by the registry. An empty list is valid. |
+
+### `ofr.operations[]`
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `id` | string | Yes | Stable identifier the caller uses to request this operation. Use at least four dot-separated segments. Each starts with a lowercase letter and continues with lowercase letters or digits. |
+| `name` | string | Yes | Name displayed to the caller. |
+| `intent` | string | Yes | Intended use of the operation, such as `execute`. The host interprets this value. |
+| `description` | string | No | What the operation does and when to use it. |
+| `inputs` | array of objects | No | Parameters the caller can supply. |
+| `outputs` | array of objects | No | Values the caller can expect back. |
+| `sideEffects` | array of strings | No | Observable effects such as writing a record. An empty list declares none. Omission leaves the effects unspecified. |
+| `version` | string | No | Version of the operation, independent of the registry format. |
+
+### `ofr.operations[].inputs[]`, `ofr.operations[].outputs[]`
+
+| Field | JSON type | Required | Meaning and constraints |
+|---|---|---|---|
+| `name` | string | Yes | Name used to pass or retrieve the value. |
+| `type` | string | Yes | Identifier of the OTC type used to interpret the value. |
+| `required` | boolean | No | Whether the value must be present when the operation is called. Schema default: `true`. |
 
 ## Reading an operation
 
@@ -41,4 +68,4 @@ This shortened entry keeps the signature of the classifier from the full example
 
 The registry, operations and parameters accept extra properties. In the full example, `metadata.hostBinding` names the adapter used by Memory. A host resolves the type references, binds the implementation and checks permission before invoking it. The `intent` string alone grants no permission.
 
-Edition 0.2.0 · [JSON Schema](../../../schemas/ofr/0.2.0/schema.json) · [Full example](../../../examples/ofr/0.2.0/current.json) · [Castellano](spec.es.md)
+Edition 0.2.0 · [JSON Schema](../../../schemas/ofr/0.2.0/schema.json) · [Full example](../../../examples/ofr/0.2.0/current.json)

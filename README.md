@@ -29,7 +29,7 @@ Read the [release notes](release/0.2.0-rc.2.md), [source selection](release/sour
 
 Maintain specifications in `specs/`, schemas and discovery manifests in `schemas/`, current examples in `examples/`, and active discovery in `registry/`. The versioned schema URL in each manifest identifies the edition. Existing clients can continue to request their pinned version.
 
-Markdown is read directly by GitHub and agents. There is no HTML generator or site build. OKHAM.org provides a bilingual HTML reader for the specifications.
+Markdown is read directly by GitHub and agents. There is no HTML generator or site build. OKHAM.org displays the English specifications with navigation in English and Spanish.
 
 ## Verification
 
