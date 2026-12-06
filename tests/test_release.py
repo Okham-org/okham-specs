@@ -36,7 +36,8 @@ class CandidateRelease(unittest.TestCase):
             directory = ROOT / area
             self.assertEqual({p.name for p in directory.iterdir() if p.is_dir()}, ACTIVE)
             for family in ACTIVE:
-                self.assertEqual({p.name for p in (directory / family).iterdir()}, {'0.2.0'})
+                editions = {'0.2.0', '0.3.0'} if family in ('ofr', 'osr') else {'0.2.0'}
+                self.assertEqual({p.name for p in (directory / family).iterdir()}, editions)
 
     def test_active_discovery_is_separate_from_history(self):
         entries = read('registry/contracts.json')['contracts']

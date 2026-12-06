@@ -1,0 +1,11 @@
+{
+  "contract": "osr",
+  "version": "0.3.0",
+  "status": "draft",
+  "schema": "./schema.json",
+  "spec": "../../../specs/osr/0.3.0/spec.md",
+  "examples": [
+    "../../../examples/osr/0.3.0/current.json"
+  ],
+  "jsonldContext": "../../../profiles/jsonld/0.1.0/contexts/osr.jsonld"
+}

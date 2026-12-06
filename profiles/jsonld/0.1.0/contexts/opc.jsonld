@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "common.jsonld",
+    {
+      "condition": {
+        "@id": "ok:condition",
+        "@context": {
+          "language": "ok:language",
+          "expression": "ok:expression"
+        }
+      },
+      "decision": {
+        "@id": "ok:decision",
+        "@type": "@json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "@context": "https://okham.org/profiles/jsonld/0.1.0/contexts/ofr.jsonld",
+  "id": "okham.memory.operation.save.classify",
+  "name": "classify typed save",
+  "intent": "execute",
+  "version": "0.1.0",
+  "inputs": [
+    {
+      "name": "request",
+      "type": "okham.memory.type.save.request"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "handoff",
+      "type": "okham.memory.type.save.classified"
+    }
+  ],
+  "sideEffects": [],
+  "metadata": {
+    "hostBinding": "classify",
+    "execution": "Trusted fixed adapter binding; not arbitrary function or command execution.",
+    "validationRuleset": "okham.memory.ruleset.save.outputs",
+    "typeBindings": [
+      {
+        "typeRef": "okham.memory.type.record",
+        "kinds": [
+          "context",
+          "task",
+          "decision",
+          "note",
+          "architecture",
+          "process",
+          "policy"
+        ],
+        "fact": "saveRecord",
+        "prepare": "prepare-record"
+      },
+      {
+        "typeRef": "okham.validation.type.verification.suite",
+        "kinds": [
+          "test_suite"
+        ],
+        "fact": "saveSuite",
+        "prepare": "prepare-suite",
+        "recognizeFields": [
+          "id",
+          "name",
+          "scope",
+          "appliesTo",
+          "cases"
+        ]
+      }
+    ],
+    "normative": {
+      "typeRef": "okham.standards.type.normative.profile",
+      "standard": "BCP14",
+      "requirements": []
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "okham.applications.snippet.docs.search",
+  "name": "Find current editions by exact technology/version/language and literal title/source query. Does not fetch sources.",
+  "version": "0.6.1",
+  "language": "python",
+  "content": "import subprocess, json, sys\nfrom pathlib import Path\nimport shutil\nexe=Path(shutil.which('okham-docs') or Path.home()/'.local/bin/okham-docs')\np=json.load(sys.stdin)\ncommand=[str(exe), 'search']\nfor key,value in p['arguments'].items():\n if key=='id': command.append(value)\n elif isinstance(value,bool):\n  if value: command.append('--'+key.replace('_','-'))\n else: command.extend(['--'+key.replace('_','-'),str(value)])\nr=subprocess.run(command,capture_output=True,text=True,timeout=60)\nprint(r.stdout.strip() or json.dumps({'ok':False,'error':r.stderr[-1000:]}))\nsys.exit(r.returncode)\n",
+  "execution": {
+    "typeRef": "okham.engineering.type.execution.profile",
+    "languageRef": "okham.engineering.language.python",
+    "mode": "executable",
+    "runtime": {
+      "status": "not-declared",
+      "refs": []
+    },
+    "operatingSystems": {
+      "status": "not-declared",
+      "refs": []
+    },
+    "platforms": {
+      "status": "not-declared",
+      "refs": []
+    },
+    "architectures": {
+      "status": "not-declared",
+      "refs": []
+    },
+    "requirements": [
+      {
+        "name": "Python 3.10+ on Linux",
+        "versionConstraint": ">=3.10",
+        "note": "Installed okham-docs launcher; language reference is declarative and is not resolved by the standalone runtime."
+      }
+    ],
+    "evidence": {
+      "basis": "source-inspection",
+      "pointers": [
+        {
+          "path": "contracts/applications/okham-docs.json",
+          "pointer": "/osr/snippets"
+        }
+      ],
+      "note": "Subprocess adapters invoke the installed user launcher; no catalogue execution or platform conformance is asserted."
+    },
+    "verification": "not-executed-by-catalogue"
+  }
+}

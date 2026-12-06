@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "common.jsonld",
+    {
+      "language": "ok:sourceLanguage",
+      "operation": {
+        "@id": "ok:implementsOperation",
+        "@type": "@id"
+      },
+      "content": {
+        "@id": "ok:sourceContent",
+        "@type": "@json"
+      },
+      "execution": {
+        "@id": "ok:executionProfile",
+        "@type": "@json"
+      }
+    }
+  ]
+}

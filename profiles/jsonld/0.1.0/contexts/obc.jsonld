@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "common.jsonld",
+    {
+      "inputs": {
+        "@id": "ok:input",
+        "@context": {
+          "type": {
+            "@id": "ok:valueType",
+            "@type": "@id"
+          }
+        }
+      },
+      "outputs": {
+        "@id": "ok:output",
+        "@context": {
+          "type": {
+            "@id": "ok:valueType",
+            "@type": "@id"
+          }
+        }
+      },
+      "policies": {
+        "@id": "ok:usesPolicy",
+        "@type": "@id"
+      },
+      "steps": {
+        "@id": "ok:steps",
+        "@container": "@list",
+        "@context": {
+          "id": "ok:stepId",
+          "type": "ok:stepKind",
+          "inputs": null,
+          "outputs": null,
+          "action": {
+            "@id": "ok:action",
+            "@context": {
+              "operation": {
+                "@id": "ok:invokesOperation",
+                "@type": "@id"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

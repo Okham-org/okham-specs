@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okham.org/schemas/ofr/0.3.0/schema.json",
+  "title": "OFR operation definition",
+  "description": "Defines one callable operation.",
+  "$defs": {
+    "parameter": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "type": "boolean"
+        },
+        "type": {
+          "description": "OTC type reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "description": {
+      "description": "Operation description",
+      "type": "string"
+    },
+    "id": {
+      "description": "Unique operation identifier",
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/parameter"
+      },
+      "type": "array"
+    },
+    "intent": {
+      "description": "Intended use of the operation as understood by its callers.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Human-readable operation name",
+      "type": "string"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/parameter"
+      },
+      "type": "array"
+    },
+    "sideEffects": {
+      "description": "Declared side effects",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "version": {
+      "description": "Operation version",
+      "type": "string"
+    },
+    "@context": {
+      "type": "string",
+      "const": "https://okham.org/profiles/jsonld/0.1.0/contexts/ofr.jsonld",
+      "description": "Optional JSON-LD 1.1 context for this contract family."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "intent"
+  ],
+  "type": "object",
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "ofr"
+        ]
+      },
+      {
+        "required": [
+          "operations"
+        ]
+      }
+    ]
+  }
+}

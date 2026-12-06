@@ -1,0 +1,146 @@
+{
+  "@context": {
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  },
+  "@graph": [
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#usesPolicy",
+      "@type": "rdf:Property",
+      "rdfs:label": "usesPolicy",
+      "rdfs:comment": "Identifies a policy that applies to this workflow or to this particular step."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#steps",
+      "@type": "rdf:Property",
+      "rdfs:label": "steps",
+      "rdfs:comment": "Lists the steps described by the workflow in document order. Transitions determine execution order."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#stepId",
+      "@type": "rdf:Property",
+      "rdfs:label": "stepId",
+      "rdfs:comment": "Local identifier for a step within its workflow."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#stepKind",
+      "@type": "rdf:Property",
+      "rdfs:label": "stepKind",
+      "rdfs:comment": "Kind of workflow step."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#action",
+      "@type": "rdf:Property",
+      "rdfs:label": "action",
+      "rdfs:comment": "Describes the action requested by a step."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#invokesOperation",
+      "@type": "rdf:Property",
+      "rdfs:label": "invokesOperation",
+      "rdfs:comment": "Identifies the registered operation invoked by this action."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#input",
+      "@type": "rdf:Property",
+      "rdfs:label": "input",
+      "rdfs:comment": "Describes a named input parameter."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#output",
+      "@type": "rdf:Property",
+      "rdfs:label": "output",
+      "rdfs:comment": "Describes a named output parameter."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#valueType",
+      "@type": "rdf:Property",
+      "rdfs:label": "valueType",
+      "rdfs:comment": "Identifies the data type declared for a parameter."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#condition",
+      "@type": "rdf:Property",
+      "rdfs:label": "condition",
+      "rdfs:comment": "Specifies the condition evaluated for a policy decision."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#language",
+      "@type": "rdf:Property",
+      "rdfs:label": "language",
+      "rdfs:comment": "Identifies the expression language."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#expression",
+      "@type": "rdf:Property",
+      "rdfs:label": "expression",
+      "rdfs:comment": "Contains the expression to be evaluated."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#decision",
+      "@type": "rdf:Property",
+      "rdfs:label": "decision",
+      "rdfs:comment": "Records the declared outcomes of evaluating this policy."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#field",
+      "@type": "rdf:Property",
+      "rdfs:label": "field",
+      "rdfs:comment": "Describes a named field of a data type."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#fieldTypeName",
+      "@type": "rdf:Property",
+      "rdfs:label": "fieldTypeName",
+      "rdfs:comment": "The declared field type as written, including primitive names."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#required",
+      "@type": "rdf:Property",
+      "rdfs:label": "required",
+      "rdfs:comment": "States whether this field is required."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#intent",
+      "@type": "rdf:Property",
+      "rdfs:label": "intent",
+      "rdfs:comment": "Describes the intended use of an operation."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#extendsType",
+      "@type": "rdf:Property",
+      "rdfs:label": "extendsType",
+      "rdfs:comment": "The parent type named by this type definition."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#usesMixin",
+      "@type": "rdf:Property",
+      "rdfs:label": "usesMixin",
+      "rdfs:comment": "A type whose fields are mixed into this definition."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#sourceLanguage",
+      "@type": "rdf:Property",
+      "rdfs:label": "sourceLanguage",
+      "rdfs:comment": "Language of a snippet or template."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#implementsOperation",
+      "@type": "rdf:Property",
+      "rdfs:label": "implementsOperation",
+      "rdfs:comment": "Identifies the OFR operation implemented by a snippet."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#sourceContent",
+      "@type": "rdf:Property",
+      "rdfs:label": "sourceContent",
+      "rdfs:comment": "Source or template content as declared by its publisher."
+    },
+    {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#executionProfile",
+      "@type": "rdf:Property",
+      "rdfs:label": "executionProfile",
+      "rdfs:comment": "Execution requirements and supporting evidence supplied with a snippet."
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okham.org/schemas/osr/0.3.0/schema.json",
+  "title": "OSR snippet definition",
+  "description": "Defines one versioned code snippet or data template and its execution profile.",
+  "$defs": {
+    "executionProfile": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "runtime": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "declared",
+                      "not-declared"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "data-template"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "architectures": {
+                "properties": {
+                  "status": {
+                    "const": "not-applicable"
+                  }
+                }
+              },
+              "operatingSystems": {
+                "properties": {
+                  "status": {
+                    "const": "not-applicable"
+                  }
+                }
+              },
+              "platforms": {
+                "properties": {
+                  "status": {
+                    "const": "not-applicable"
+                  }
+                }
+              },
+              "runtime": {
+                "properties": {
+                  "status": {
+                    "const": "not-applicable"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "architectures": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "properties": {
+                  "refs": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "declared"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "declared",
+                "not-declared",
+                "not-applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "refs"
+          ],
+          "type": "object"
+        },
+        "evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "enum": [
+                "source-declaration",
+                "source-inspection"
+              ],
+              "type": "string"
+            },
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "pointers": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "pointer": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "pointer"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "basis",
+            "pointers",
+            "note"
+          ],
+          "type": "object"
+        },
+        "languageRef": {
+          "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "executable",
+            "data-template"
+          ],
+          "type": "string"
+        },
+        "operatingSystems": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "properties": {
+                  "refs": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "declared"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "declared",
+                "not-declared",
+                "not-applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "refs"
+          ],
+          "type": "object"
+        },
+        "platforms": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "properties": {
+                  "refs": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "declared"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "declared",
+                "not-declared",
+                "not-applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "refs"
+          ],
+          "type": "object"
+        },
+        "requirements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "note": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "versionConstraint": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "note"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "runtime": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "properties": {
+                  "refs": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "declared"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "declared",
+                "not-declared",
+                "not-applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "refs"
+          ],
+          "type": "object"
+        },
+        "typeRef": {
+          "const": "okham.engineering.type.execution.profile",
+          "type": "string"
+        },
+        "verification": {
+          "const": "not-executed-by-catalogue",
+          "type": "string"
+        }
+      },
+      "required": [
+        "typeRef",
+        "languageRef",
+        "mode",
+        "runtime",
+        "operatingSystems",
+        "platforms",
+        "architectures",
+        "requirements",
+        "evidence",
+        "verification"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "compatibility": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "content": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "format",
+            "body"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "description": {
+      "type": "string"
+    },
+    "execution": {
+      "$ref": "#/$defs/executionProfile"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+      "type": "string"
+    },
+    "language": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "@context": {
+      "type": "string",
+      "const": "https://okham.org/profiles/jsonld/0.1.0/contexts/osr.jsonld",
+      "description": "Optional JSON-LD 1.1 context for this contract family."
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*){3,}$",
+      "description": "Optional OFR identifier for the operation implemented by this snippet."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "version",
+    "language",
+    "content",
+    "execution"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "common.jsonld",
+    {
+      "fields": {
+        "@id": "ok:field",
+        "@context": {
+          "type": "ok:fieldTypeName",
+          "required": "ok:required"
+        }
+      },
+      "extends": {
+        "@id": "ok:extendsType",
+        "@type": "@id"
+      },
+      "mixins": {
+        "@id": "ok:usesMixin",
+        "@type": "@id"
+      }
+    }
+  ]
+}

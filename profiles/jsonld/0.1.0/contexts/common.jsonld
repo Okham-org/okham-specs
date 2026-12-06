@@ -1,0 +1,13 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "id": "@id",
+    "version": "https://schema.org/version",
+    "name": "http://www.w3.org/2000/01/rdf-schema#label",
+    "description": "http://www.w3.org/2000/01/rdf-schema#comment",
+    "ok": {
+      "@id": "https://okham.org/profiles/jsonld/0.1.0/vocabulary.jsonld#",
+      "@prefix": true
+    }
+  }
+}

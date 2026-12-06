@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "common.jsonld",
+    {
+      "inputs": {
+        "@id": "ok:input",
+        "@context": {
+          "type": {
+            "@id": "ok:valueType",
+            "@type": "@id"
+          }
+        }
+      },
+      "outputs": {
+        "@id": "ok:output",
+        "@context": {
+          "type": {
+            "@id": "ok:valueType",
+            "@type": "@id"
+          }
+        }
+      },
+      "intent": "ok:intent"
+    }
+  ]
+}

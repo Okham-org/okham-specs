@@ -1,0 +1,38 @@
+{
+  "id": "https://okham.org/profiles/jsonld/0.1.0/",
+  "version": "0.1.0",
+  "status": "draft",
+  "vocabulary": "vocabulary.jsonld",
+  "families": {
+    "obc": {
+      "context": "contexts/obc.jsonld",
+      "schema": "schemas/obc.json",
+      "nativeSchema": "../../../schemas/obc/0.2.0/schema.json",
+      "nativeEdition": "0.2.0"
+    },
+    "opc": {
+      "context": "contexts/opc.jsonld",
+      "schema": "schemas/opc.json",
+      "nativeSchema": "../../../schemas/opc/0.2.0/schema.json",
+      "nativeEdition": "0.2.0"
+    },
+    "ofr": {
+      "context": "contexts/ofr.jsonld",
+      "schema": "../../../schemas/ofr/0.3.0/schema.json",
+      "nativeSchema": "../../../schemas/ofr/0.3.0/schema.json",
+      "nativeEdition": "0.3.0"
+    },
+    "otc": {
+      "context": "contexts/otc.jsonld",
+      "schema": "schemas/otc.json",
+      "nativeSchema": "../../../schemas/otc/0.2.0/schema.json",
+      "nativeEdition": "0.2.0"
+    },
+    "osr": {
+      "context": "contexts/osr.jsonld",
+      "schema": "../../../schemas/osr/0.3.0/schema.json",
+      "nativeSchema": "../../../schemas/osr/0.3.0/schema.json",
+      "nativeEdition": "0.3.0"
+    }
+  }
+}

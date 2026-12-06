@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "families": {
+    "ofr": {
+      "edition": "0.3.0",
+      "manifest": "../schemas/ofr/0.3.0/manifest.json"
+    },
+    "osr": {
+      "edition": "0.3.0",
+      "manifest": "../schemas/osr/0.3.0/manifest.json"
+    }
+  },
+  "jsonldProfile": "../profiles/jsonld/0.1.0/manifest.json"
+}

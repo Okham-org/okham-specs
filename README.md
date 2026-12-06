@@ -19,6 +19,8 @@ Open contracts for the information, behavior, policies and operations that peopl
 
 OBC orders the work, OPC governs a decision, OFR identifies the callable operations and OTC defines the data they share. Projects can adopt these contracts with their existing code. The other four families support verification and reuse.
 
+An optional [JSON-LD profile for the foundation contracts and OSR](profiles/jsonld/0.1.0/README.md) provides reusable family contexts, profile schemas and a [machine-readable manifest](profiles/jsonld/0.1.0/manifest.json). It is available as a draft.
+
 ## Current edition and history
 
 The [active registry](registry/contracts.json) and [version index](registry/latest.json) contain only this candidate's eight families. Historical families and editions remain in the [archive](archive/README.md), including the [complete 0.1.0 directory](archive/0.1.0/). The archive preserves the original files, dates and Git tags.
@@ -36,3 +38,5 @@ Markdown is read directly by GitHub and agents. There is no HTML generator or si
 Use an isolated environment with `uv venv`, then `uv pip install -r requirements-dev.txt`. Run `.venv/bin/python -B -m unittest discover -s tests -v`. The date-time checker is an explicit dependency; without it JSON Schema format checks can silently be skipped. Checks cover current examples, schemas, active discovery, historical preservation and OVR compatibility boundaries. They do not execute UI components or certify every integration. Dependencies are not installed automatically.
 
 Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The [draft index](registry/drafts.json) also lists [OFR 0.3.0](specs/ofr/0.3.0/spec.md) and [OSR 0.3.0](specs/osr/0.3.0/spec.md). Each document describes one operation or one snippet. Catalogues can index many documents.
